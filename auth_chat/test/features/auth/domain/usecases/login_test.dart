@@ -4,15 +4,12 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
+import '../../../../helper/fixtures/test_user.dart';
 import '../../../../helper/mock/test.mocks.dart';
-
 
 void main() {
   late Login login;
   late MockUserRepository repository;
-
-  const tEmail = 'test@example.com';
-  const tPassword = 'password';
 
   setUp(() {
     repository = MockUserRepository();
@@ -21,31 +18,27 @@ void main() {
 
   group('login', () {
     test('should call repository.login and return user on success', () async {
-      // Arrange
-      when(repository.login(email: tEmail, password: tPassword))
-          .thenAnswer((_) async => const Right(''));
-
-      // Act
-      final result = await login(email: tEmail, password: tPassword);
-
-      // Assert
-      expect(result, const Right(''));
-      verify(repository.login(email: tEmail, password: tPassword));
+      //  arrange
+      when(
+        repository.login(email: tUser.email, password: tUser.id),
+      ).thenAnswer((_) async => const Right(tUser));
+      // act
+      final result = await login(email: tUser.email, password: tUser.id);
+      // assert
+      expect(result, const Right(tUser));
+      verify(repository.login(email: tUser.email, password: tUser.id));
       verifyNoMoreInteractions(repository);
     });
 
     test('should return a Failure when the repository call fails', () async {
-      // Arrange
-      final serverFailure = ServerFailure();
-      when(repository.login(email: tEmail, password: tPassword))
-          .thenAnswer((_) async => Left(serverFailure));
+      when(
+        repository.login(email: tUser.email, password: tUser.id),
+      ).thenAnswer((_) async => Left(ServerFailure()));
 
-      // Act
-      final result = await login(email: tEmail, password: tPassword);
+      final result = await login(email: tUser.email, password: tUser.id);
 
-      // Assert
-      expect(result, Left(serverFailure));
-      verify(repository.login(email: tEmail, password: tPassword));
+      expect(result, Left(ServerFailure()));
+      verify(repository.login(email: tUser.email, password: tUser.id));
       verifyNoMoreInteractions(repository);
     });
   });

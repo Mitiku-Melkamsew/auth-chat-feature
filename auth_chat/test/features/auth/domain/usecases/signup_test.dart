@@ -11,10 +11,6 @@ void main() {
   late Signup signup;
   late MockUserRepository repository;
 
-  const tName = 'Test User';
-  const tEmail = 'test@example.com';
-  const tPassword = 'password';
-
   setUp(() {
     repository = MockUserRepository();
     signup = Signup(repository);
@@ -23,30 +19,30 @@ void main() {
   group('signup', () {
     test('should call repository.signup and return user on success', () async {
       // Arrange
-      when(repository.signup(name: tName, email: tEmail, password: tPassword))
-          .thenAnswer((_) async => const Right(tUser));
+      when(repository.signup(name: tUser.name, email: tUser.email, password: tUser.id))
+          .thenAnswer((_) async => const Right(null));
 
       // Act
-      final result = await signup(name: tName, email: tEmail, password: tPassword);
+      final result = await signup(name: tUser.name, email: tUser.email, password: tUser.id);
 
       // Assert
-      expect(result, const Right(tUser));
-      verify(repository.signup(name: tName, email: tEmail, password: tPassword));
+      expect(result, const Right(null));
+      verify(repository.signup(name: tUser.name, email: tUser.email, password: tUser.id));
       verifyNoMoreInteractions(repository);
     });
 
     test('should return a Failure when the repository call fails', () async {
       // Arrange
       final serverFailure = ServerFailure();
-      when(repository.signup(name: tName, email: tEmail, password: tPassword))
+      when(repository.signup(name: tUser.name, email: tUser.email, password: tUser.id))
           .thenAnswer((_) async => Left(serverFailure));
 
       // Act
-      final result = await signup(name: tName, email: tEmail, password: tPassword);
+      final result = await signup(name: tUser.name, email: tUser.email, password: tUser.id);
 
       // Assert
       expect(result, Left(serverFailure));
-      verify(repository.signup(name: tName, email: tEmail, password: tPassword));
+      verify(repository.signup(name: tUser.name, email: tUser.email, password: tUser.id));
       verifyNoMoreInteractions(repository);
     });
   });

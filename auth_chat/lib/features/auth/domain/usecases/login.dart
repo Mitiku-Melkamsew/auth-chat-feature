@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
+import '../entities/user.dart';
 import '../repositories/user_repository.dart';
 
 class Login {
@@ -8,7 +9,7 @@ class Login {
 
   const Login(this.repository);
 
-  Future<Either<Failure, String>> call({
+  Future<Either<Failure, User>> call({
     required String email,
     required String password,
   }) async {

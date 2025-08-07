@@ -3,12 +3,18 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i4;
+import 'dart:async' as _i5;
 
-import 'package:auth_chat/core/error/failure.dart' as _i5;
-import 'package:auth_chat/features/auth/domain/entities/user.dart' as _i6;
+import 'package:auth_chat/core/error/failure.dart' as _i6;
+import 'package:auth_chat/core/network/network_info.dart' as _i10;
+import 'package:auth_chat/features/auth/data/datasources/local_data_source.dart'
+    as _i9;
+import 'package:auth_chat/features/auth/data/datasources/remote_data_source.dart'
+    as _i8;
+import 'package:auth_chat/features/auth/data/models/user_model.dart' as _i3;
+import 'package:auth_chat/features/auth/domain/entities/user.dart' as _i7;
 import 'package:auth_chat/features/auth/domain/repositories/user_repository.dart'
-    as _i3;
+    as _i4;
 import 'package:dartz/dartz.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
 
@@ -31,23 +37,28 @@ class _FakeEither_0<L, R> extends _i1.SmartFake implements _i2.Either<L, R> {
     : super(parent, parentInvocation);
 }
 
+class _FakeUserModel_1 extends _i1.SmartFake implements _i3.UserModel {
+  _FakeUserModel_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [UserRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockUserRepository extends _i1.Mock implements _i3.UserRepository {
+class MockUserRepository extends _i1.Mock implements _i4.UserRepository {
   MockUserRepository() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i4.Future<_i2.Either<_i5.Failure, String>> login({
+  _i5.Future<_i2.Either<_i6.Failure, _i7.User>> login({
     required String? email,
     required String? password,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#login, [], {#email: email, #password: password}),
-            returnValue: _i4.Future<_i2.Either<_i5.Failure, String>>.value(
-              _FakeEither_0<_i5.Failure, String>(
+            returnValue: _i5.Future<_i2.Either<_i6.Failure, _i7.User>>.value(
+              _FakeEither_0<_i6.Failure, _i7.User>(
                 this,
                 Invocation.method(#login, [], {
                   #email: email,
@@ -56,10 +67,10 @@ class MockUserRepository extends _i1.Mock implements _i3.UserRepository {
               ),
             ),
           )
-          as _i4.Future<_i2.Either<_i5.Failure, String>>);
+          as _i5.Future<_i2.Either<_i6.Failure, _i7.User>>);
 
   @override
-  _i4.Future<_i2.Either<_i5.Failure, _i6.User>> signup({
+  _i5.Future<_i2.Either<_i6.Failure, void>> signup({
     required String? name,
     required String? email,
     required String? password,
@@ -70,8 +81,8 @@ class MockUserRepository extends _i1.Mock implements _i3.UserRepository {
               #email: email,
               #password: password,
             }),
-            returnValue: _i4.Future<_i2.Either<_i5.Failure, _i6.User>>.value(
-              _FakeEither_0<_i5.Failure, _i6.User>(
+            returnValue: _i5.Future<_i2.Either<_i6.Failure, void>>.value(
+              _FakeEither_0<_i6.Failure, void>(
                 this,
                 Invocation.method(#signup, [], {
                   #name: name,
@@ -81,18 +92,107 @@ class MockUserRepository extends _i1.Mock implements _i3.UserRepository {
               ),
             ),
           )
-          as _i4.Future<_i2.Either<_i5.Failure, _i6.User>>);
+          as _i5.Future<_i2.Either<_i6.Failure, void>>);
 
   @override
-  _i4.Future<_i2.Either<_i5.Failure, void>> logout() =>
+  _i5.Future<_i2.Either<_i6.Failure, void>> logout() =>
       (super.noSuchMethod(
             Invocation.method(#logout, []),
-            returnValue: _i4.Future<_i2.Either<_i5.Failure, void>>.value(
-              _FakeEither_0<_i5.Failure, void>(
+            returnValue: _i5.Future<_i2.Either<_i6.Failure, void>>.value(
+              _FakeEither_0<_i6.Failure, void>(
                 this,
                 Invocation.method(#logout, []),
               ),
             ),
           )
-          as _i4.Future<_i2.Either<_i5.Failure, void>>);
+          as _i5.Future<_i2.Either<_i6.Failure, void>>);
+}
+
+/// A class which mocks [RemoteDataSource].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockRemoteDataSource extends _i1.Mock implements _i8.RemoteDataSource {
+  MockRemoteDataSource() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i5.Future<_i3.UserModel> login({
+    required String? email,
+    required String? password,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#login, [], {#email: email, #password: password}),
+            returnValue: _i5.Future<_i3.UserModel>.value(
+              _FakeUserModel_1(
+                this,
+                Invocation.method(#login, [], {
+                  #email: email,
+                  #password: password,
+                }),
+              ),
+            ),
+          )
+          as _i5.Future<_i3.UserModel>);
+
+  @override
+  _i5.Future<void> signup({
+    required String? name,
+    required String? email,
+    required String? password,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#signup, [], {
+              #name: name,
+              #email: email,
+              #password: password,
+            }),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+}
+
+/// A class which mocks [LocalDataSource].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockLocalDataSource extends _i1.Mock implements _i9.LocalDataSource {
+  MockLocalDataSource() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i5.Future<void> cacheToken() =>
+      (super.noSuchMethod(
+            Invocation.method(#cacheToken, []),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<void> clearToken() =>
+      (super.noSuchMethod(
+            Invocation.method(#clearToken, []),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+}
+
+/// A class which mocks [NetworkInfo].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockNetworkInfo extends _i1.Mock implements _i10.NetworkInfo {
+  MockNetworkInfo() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i5.Future<bool> get isConnected =>
+      (super.noSuchMethod(
+            Invocation.getter(#isConnected),
+            returnValue: _i5.Future<bool>.value(false),
+          )
+          as _i5.Future<bool>);
 }
