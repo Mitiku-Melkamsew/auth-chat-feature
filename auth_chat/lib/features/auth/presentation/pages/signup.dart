@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/auth_bloc.dart';
+import 'signin.dart';
 
 class Signup extends StatelessWidget {
   const Signup({super.key});
@@ -58,9 +59,12 @@ class Signup extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(
-                  CupertinoIcons.back,
-                  color: Theme.of(context).primaryColor,
+                GestureDetector(
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Icon(
+                    CupertinoIcons.back,
+                    color: Theme.of(context).primaryColor,
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 20),
@@ -320,7 +324,9 @@ class Signup extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      // navigate to signup
+                      Navigator.of(
+                        context,
+                      ).push(MaterialPageRoute(builder: (_) => const Signin()));
                     },
                     child: const Text(
                       'SIGN IN',

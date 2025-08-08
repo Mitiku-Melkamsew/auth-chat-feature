@@ -14,7 +14,7 @@ abstract class RemoteDataSource {
   });
 }
 
-const baseUrl = 'https://g5-flutter-learning-path-be.onrender.com/api/v2/';
+const baseUrl = 'https://g5-flutter-learning-path-be-tvum.onrender.com/api/v2/';
 
 class RemoteDataSourceImpl implements RemoteDataSource {
   final http.Client httpClient;
@@ -44,7 +44,6 @@ class RemoteDataSourceImpl implements RemoteDataSource {
           'Authorization': 'Bearer $authToken',
         },
       );
-
       if (userResponse.statusCode == 200) {
         final userBody = json.decode(userResponse.body);
         return UserModel.fromJson(userBody['data']);
@@ -67,7 +66,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       headers: {'content-type': 'application/json'},
       body: jsonEncode({'name': name, 'email': email, 'password': password}),
     );
-
+    print({'name': name, 'email': email, 'password': password});
+    print('${baseUrl}auth/register');
+    print(response.statusCode);
     if (response.statusCode != 201) {
       throw ServerException();
     } else {

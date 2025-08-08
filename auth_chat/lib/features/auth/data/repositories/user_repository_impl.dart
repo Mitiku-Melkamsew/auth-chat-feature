@@ -26,12 +26,15 @@ class UserRepositoryImpl implements UserRepository {
     required String password,
   }) async {
     if (await networkInfo.isConnected){
+      print('connected');
       try {
         return Right(await remoteDataSource.signup(name: name, email: email, password: password));
       } on ServerException {
+        print('server');
         return Left(ServerFailure());
       }
     }else{
+      print('noconnnection');
       return Left(OfflineFailure());
     }
   }
