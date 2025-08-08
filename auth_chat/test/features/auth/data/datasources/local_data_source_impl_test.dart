@@ -1,0 +1,46 @@
+import 'package:auth_chat/features/auth/data/datasources/local_data_source.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mockito/mockito.dart';
+
+import '../../../../helper/mock/test.mocks.dart';
+
+void main() {
+  late LocalDataSourceImpl dataSource;
+  late MockSharedPreferences mockSharedPreferences;
+
+  setUp(() {
+    mockSharedPreferences = MockSharedPreferences();
+    dataSource = LocalDataSourceImpl(mockSharedPreferences);
+  });
+
+
+  group('cacheToken', () {
+    const tToken = 'sample_token';
+
+    test(
+      'should call SharedPreferences to cache the token',
+      () async {
+        // Arrange
+        when(mockSharedPreferences.setString(any, any)).thenAnswer((_) async => true);
+        // Act
+        await dataSource.cacheToken(tToken);
+        // Assert
+        verify(mockSharedPreferences.setString('CACHED_AUTH_TOKEN', tToken));
+      },
+    );
+  });
+
+  group('clearToken', () {
+    test(
+      'should call SharedPreferences to remove the token from cache',
+      () async {
+        // Arrange
+        when(mockSharedPreferences.remove(any)).thenAnswer((_) async => true);
+        // Act
+        await dataSource.clearToken();
+        // Assert
+        verify(mockSharedPreferences.remove(any));
+      },
+    );
+  });
+}

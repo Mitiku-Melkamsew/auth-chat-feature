@@ -10,5 +10,7 @@ class NetworkInfoImpl implements NetworkInfo {
   NetworkInfoImpl(this.internetConnectionChecker);
 
   @override
-  Future<bool> get isConnected => internetConnectionChecker.hasConnection;
+  Future<bool> get isConnected async {
+    return await internetConnectionChecker.hasConnection;
+  }
 }
