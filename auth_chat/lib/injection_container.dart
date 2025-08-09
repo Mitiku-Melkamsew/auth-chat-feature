@@ -4,8 +4,8 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/network/network_info.dart';
-import 'features/auth/data/datasources/local_data_source.dart';
-import 'features/auth/data/datasources/remote_data_source.dart';
+import 'features/auth/data/datasources/auth_local_data_source.dart';
+import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/user_repository_impl.dart';
 import 'features/auth/domain/repositories/user_repository.dart';
 import 'features/auth/domain/usecases/login.dart';
@@ -41,11 +41,13 @@ Future<void> init() async {
 
   // Data sources
   // Remote data source
-  sl.registerLazySingleton<RemoteDataSource>(
+  sl.registerLazySingleton<AuthRemoteDataSource>(
     () => RemoteDataSourceImpl(httpClient: sl(), networkInfo: sl()),
   );
 
   // Local data source
-  sl.registerLazySingleton<LocalDataSource>(() => LocalDataSourceImpl(sl()));
+  sl.registerLazySingleton<AuthLocalDataSource>(
+    () => LocalDataSourceImpl(sl()),
+  );
   // Core
 }

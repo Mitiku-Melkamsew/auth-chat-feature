@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:auth_chat/core/error/exception.dart';
-import 'package:auth_chat/features/auth/data/datasources/remote_data_source.dart';
+import 'package:auth_chat/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:auth_chat/features/auth/data/models/user_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

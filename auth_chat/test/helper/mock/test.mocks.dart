@@ -9,9 +9,9 @@ import 'dart:typed_data' as _i15;
 
 import 'package:auth_chat/core/error/failure.dart' as _i7;
 import 'package:auth_chat/core/network/network_info.dart' as _i11;
-import 'package:auth_chat/features/auth/data/datasources/local_data_source.dart'
+import 'package:auth_chat/features/auth/data/datasources/auth_local_data_source.dart'
     as _i10;
-import 'package:auth_chat/features/auth/data/datasources/remote_data_source.dart'
+import 'package:auth_chat/features/auth/data/datasources/auth_remote_data_source.dart'
     as _i9;
 import 'package:auth_chat/features/auth/data/models/user_model.dart' as _i3;
 import 'package:auth_chat/features/auth/domain/entities/user.dart' as _i8;
@@ -127,7 +127,8 @@ class MockUserRepository extends _i1.Mock implements _i5.UserRepository {
 /// A class which mocks [RemoteDataSource].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRemoteDataSource extends _i1.Mock implements _i9.RemoteDataSource {
+class MockRemoteDataSource extends _i1.Mock
+    implements _i9.AuthRemoteDataSource {
   MockRemoteDataSource() {
     _i1.throwOnMissingStub(this);
   }
@@ -172,7 +173,7 @@ class MockRemoteDataSource extends _i1.Mock implements _i9.RemoteDataSource {
 /// A class which mocks [LocalDataSource].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLocalDataSource extends _i1.Mock implements _i10.LocalDataSource {
+class MockLocalDataSource extends _i1.Mock implements _i10.AuthLocalDataSource {
   MockLocalDataSource() {
     _i1.throwOnMissingStub(this);
   }

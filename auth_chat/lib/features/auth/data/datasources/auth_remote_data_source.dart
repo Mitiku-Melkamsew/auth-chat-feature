@@ -5,7 +5,7 @@ import '../../../../core/error/exception.dart';
 import '../../../../core/network/network_info.dart';
 import '../models/user_model.dart';
 
-abstract class RemoteDataSource {
+abstract class AuthRemoteDataSource {
   Future<UserModel> login({required String email, required String password});
   Future<void> signup({
     required String name,
@@ -16,7 +16,7 @@ abstract class RemoteDataSource {
 
 const baseUrl = 'https://g5-flutter-learning-path-be-tvum.onrender.com/api/v2/';
 
-class RemoteDataSourceImpl implements RemoteDataSource {
+class RemoteDataSourceImpl implements AuthRemoteDataSource {
   final http.Client httpClient;
   final NetworkInfo networkInfo;
 

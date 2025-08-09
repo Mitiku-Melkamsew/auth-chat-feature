@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-abstract class LocalDataSource {
+abstract class AuthLocalDataSource {
   Future<void> cacheToken(String token);
   Future<void> clearToken();
 }
@@ -8,7 +8,7 @@ abstract class LocalDataSource {
 // ignore: constant_identifier_names
 const _CACHED_AUTH_TOKEN = 'CACHED_AUTH_TOKEN';
 
-class LocalDataSourceImpl implements LocalDataSource {
+class LocalDataSourceImpl implements AuthLocalDataSource {
   final SharedPreferences sharedPreferences;
 
   LocalDataSourceImpl(this.sharedPreferences);
