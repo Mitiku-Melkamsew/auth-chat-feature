@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
-import 'features/auth/presentation/pages/home.dart';
+import 'features/chat/presentation/pages/chat_list_page.dart';
 import 'injection_container.dart' as di;
 
 void main() async {
@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
               ),
           fontFamily: 'Poppins',
         ),
-        home: const Home(),
+        home: const ChatListPage(),
       ),
     );
   }
