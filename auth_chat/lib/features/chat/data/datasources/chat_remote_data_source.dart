@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_print
-
 import 'dart:async';
 import 'dart:convert';
 
@@ -56,7 +54,6 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
     );
 
     if (response.statusCode == 200) {
-      print('requested');
       final List<dynamic> data = json.decode(response.body)['data'];
       return data.map((json) => ChatModel.fromJson(json)).toList();
     } else {
@@ -119,13 +116,12 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
       throw ServerException();
     }
   }
-  
+
   // socket.io
   final String socketUrl = baseUrl;
   @override
   Future<void> connect() async {
-    if (_socket?.connected == true) return; // Already connected
-
+    if (_socket?.connected == true) return;
     try {
       final token = await authLocalDataSource.getToken();
       _socket = IO.io(
@@ -136,46 +132,41 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
             .enableAutoConnect()
             .build(),
       );
-
-      _socket!.onConnect((_) => print('Socket connected'));
-      _socket!.onDisconnect((_) => print('Socket disconnected'));
-
+      _socket!.onConnect((_) {});
+      _socket!.onDisconnect((_) {});
       _socket!.on('message:received', (data) {
         try {
           final message = MessageModel.fromJson(data);
           _messageStreamController.add(message);
-        } catch (e) {
-          print('Error parsing received message: $e');
-        }
+        } catch (e) {}
       });
-    _socket!.on('message:delivered', (data) {
+      _socket!.on('message:delivered', (data) {
         try {
           final message = MessageModel.fromJson(data);
           _messageStreamController.add(message);
-        } catch (e) {
-          print('Error parsing received message: $e');
-        }
+        } catch (e) {}
       });
-     
     } catch (e) {
-      print('Failed to get token for socket connection: $e');
       throw CacheException();
     }
   }
 
   @override
-  Future<void> sendMessage({required String content, required String chatId}) async {
-    if (_socket?.connected == true) {
-      _socket!.emit('message:send', {
-        'chatId': chatId,
-        'content': content,
-        'type': 'text',
-      });
-
-    } else {
-      // Optionally handle the case where the socket is not connected
-      print('Cannot send message, socket is not connected.');
+  Future<void> sendMessage({
+    required String content,
+    required String chatId,
+  }) async {
+    if (_socket?.connected != true) {
+      await connect();
+      if (_socket?.connected != true) {
+        return;
+      }
     }
+    _socket!.emit('message:send', {
+      'chatId': chatId,
+      'content': content,
+      'type': 'text',
+    });
     return;
   }
 

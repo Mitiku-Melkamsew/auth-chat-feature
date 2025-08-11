@@ -8,7 +8,11 @@ class UserModel extends User {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(id: json['id'], name: json['name'], email: json['email']);
+    return UserModel(
+      id: json['id'] ?? json['_id'],
+      name: json['name'],
+      email: json['email'],
+    );
   }
 
   Map<String, dynamic> toJson() {

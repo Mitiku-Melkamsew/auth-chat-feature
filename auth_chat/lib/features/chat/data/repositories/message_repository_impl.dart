@@ -8,6 +8,10 @@ import '../../domain/repositories/message_repository.dart';
 import '../datasources/chat_remote_data_source.dart';
 
 class MessageRepositoryImpl implements MessageRepository {
+  // Expose connect for Bloc to call
+  Future<void> connect() async {
+    await chatRemoteDataSource.connect();
+  }
   final NetworkInfo networkInfo;
   final ChatRemoteDataSource chatRemoteDataSource;
 

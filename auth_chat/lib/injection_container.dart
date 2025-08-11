@@ -18,6 +18,7 @@ import 'features/chat/data/repositories/chat_repository_impl.dart';
 import 'features/chat/data/repositories/message_repository_impl.dart';
 import 'features/chat/domain/repositories/chat_repository.dart';
 import 'features/chat/domain/repositories/message_repository.dart';
+import 'features/chat/domain/usecases/connect_socket.dart';
 import 'features/chat/domain/usecases/delete_chat.dart';
 import 'features/chat/domain/usecases/get_chat.dart';
 import 'features/chat/domain/usecases/get_chats.dart';
@@ -41,8 +42,11 @@ Future<void> init() async {
   sl.registerFactory(
     () => ChatListBloc(getChats: sl(), deleteChat: sl(), startChat: sl()),
   );
-  sl.registerFactory(() => ChatRoomBloc(getMessage: sl(), sendMessage: sl()));
- 
+  sl.registerFactory(
+    () =>
+        ChatRoomBloc(getMessage: sl(), sendMessage: sl(), connectSocket: sl()),
+  );
+
   // Use cases
   sl.registerLazySingleton(() => Signup(sl()));
   sl.registerLazySingleton(() => Login(sl()));
@@ -55,6 +59,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetMessage(repository: sl()));
   sl.registerLazySingleton(() => SendMessage(repository: sl()));
   sl.registerLazySingleton(() => GetMessageSream(repository: sl()));
+  sl.registerLazySingleton(() => ConnectSocket(repository: sl()));
 
   // Repository
   sl.registerLazySingleton<UserRepository>(
@@ -88,6 +93,6 @@ Future<void> init() async {
     () => ChatLocalDataSourceImpl(sl()),
   );
   // Core
-   // Network info
+  // Network info
   sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(sl()));
 }

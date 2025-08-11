@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../chat/presentation/pages/chat_list_page.dart';
 import '../bloc/auth_bloc.dart';
 import 'signup.dart';
-import 'welcome_page.dart';
 
 class Signin extends StatelessWidget {
   const Signin({super.key});
