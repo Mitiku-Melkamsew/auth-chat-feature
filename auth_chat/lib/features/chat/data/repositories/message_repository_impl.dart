@@ -5,25 +5,22 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/network/network_info.dart';
 import '../../domain/entities/message.dart';
 import '../../domain/repositories/message_repository.dart';
-import '../datasources/chat_local_data_source.dart';
 import '../datasources/chat_remote_data_source.dart';
 
 class MessageRepositoryImpl implements MessageRepository {
   final NetworkInfo networkInfo;
-  final ChatLocalDataSource chatLocalDataSource;
   final ChatRemoteDataSource chatRemoteDataSource;
 
   MessageRepositoryImpl({
     required this.networkInfo,
-    required this.chatLocalDataSource,
     required this.chatRemoteDataSource,
   });
 
   @override
-  Future<Either<Failure, List<Message>>> getMessages() async {
+  Future<Either<Failure, List<Message>>> getMessages(String chatId) async {
     if (await networkInfo.isConnected) {
       try {
-        final messages = await chatRemoteDataSource.getMessages();
+        final messages = await chatRemoteDataSource.getMessages(chatId: chatId);
         return Right(messages);
       } on ServerException {
         return Left(ServerFailure());
@@ -36,15 +33,29 @@ class MessageRepositoryImpl implements MessageRepository {
   @override
   Future<Either<Failure, void>> sendMessage({
     required String content,
-    required String userId,
+    required String chatId,
   }) async {
     if (await networkInfo.isConnected) {
       try {
         await chatRemoteDataSource.sendMessage(
           content: content,
-          userId: userId,
+          chatId: chatId,
         );
         return const Right(null);
+      } on ServerException {
+        return Left(ServerFailure());
+      }
+    } else {
+      return Left(OfflineFailure());
+    }
+  }
+  
+  @override
+  Future<Either<Failure, Stream<Message>>> getMessageStream() async {
+        if (await networkInfo.isConnected) {
+      try {
+        final messages = chatRemoteDataSource.getMessageStream();
+        return Right(messages);
       } on ServerException {
         return Left(ServerFailure());
       }

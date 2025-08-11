@@ -11,7 +11,7 @@ class ChatModel extends Chat {
   factory ChatModel.fromJson(Map<String, dynamic> json) {
     final chat = ChatModel(
       // There may be change in the name of the id to _id
-      id: json['id'],
+      id: json['id'] ?? json['_id'],
       user1: UserModel.fromJson(json['user1']),
       user2: UserModel.fromJson(json['user2']),
     );

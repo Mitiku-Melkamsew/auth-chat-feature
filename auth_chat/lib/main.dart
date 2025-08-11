@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
-import 'features/chat/presentation/pages/chat_list_page.dart';
+import 'features/auth/presentation/pages/home.dart';
+import 'features/chat/presentation/bloc/chat_list/chat_list_bloc.dart';
 import 'injection_container.dart' as di;
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized;
+  WidgetsFlutterBinding.ensureInitialized();
   await di.init();
 
   runApp(const MyApp());
@@ -17,8 +18,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di.sl<AuthBloc>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => di.sl<AuthBloc>()),
+        BlocProvider(create: (_) => di.sl<ChatListBloc>()),
+      ],
       child: MaterialApp(
         title: 'E-commerce App',
         debugShowCheckedModeBanner: false,
@@ -32,7 +36,7 @@ class MyApp extends StatelessWidget {
               ),
           fontFamily: 'Poppins',
         ),
-        home: const ChatListPage(),
+        home: const Home(),
       ),
     );
   }

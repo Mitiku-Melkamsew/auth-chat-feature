@@ -8,8 +8,8 @@ class SendMessage {
 
   SendMessage({required this.repository});
 
-  Future<Either<Failure, void>> call({required String content, required String userId}){
-    return repository.sendMessage(content: content, userId: userId);
+  Future<Either<Failure, void>> call({required String content, required String chatId}){
+    return repository.sendMessage(content: content, chatId: chatId);
   }
 
 }

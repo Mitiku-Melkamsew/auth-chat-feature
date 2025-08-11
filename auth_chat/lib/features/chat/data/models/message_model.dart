@@ -12,7 +12,7 @@ class MessageModel extends Message {
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
     final MessageModel messageModel = MessageModel(
-      id: json['id'],
+      id: json['id'] ?? json['_id'],
       sender: UserModel.fromJson(json['sender']),
       chat: ChatModel.fromJson(json['chat']),
       content: json['content'],

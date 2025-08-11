@@ -5,12 +5,12 @@ import 'package:mockito/mockito.dart';
 import '../../../../helper/mock/test.mocks.dart';
 
 void main() {
-  late LocalDataSourceImpl dataSource;
+  late AuthLocalDataSourceImpl dataSource;
   late MockSharedPreferences mockSharedPreferences;
 
   setUp(() {
     mockSharedPreferences = MockSharedPreferences();
-    dataSource = LocalDataSourceImpl(mockSharedPreferences);
+    dataSource = AuthLocalDataSourceImpl(mockSharedPreferences);
   });
 
 

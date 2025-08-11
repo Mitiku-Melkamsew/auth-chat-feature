@@ -8,8 +8,8 @@ class GetMessage {
   final MessageRepository repository;
 
   GetMessage({required this.repository});
-  Future<Either<Failure, List<Message>>> call(){
-    return repository.getMessages();
+  Future<Either<Failure, List<Message>>> call(String chatId){
+    return repository.getMessages(chatId);
   }
 
 }

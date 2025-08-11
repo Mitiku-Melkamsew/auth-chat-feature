@@ -11,7 +11,7 @@ import '../../../../helper/fixtures/test_user.dart';
 import '../../../../helper/mock/test.mocks.dart';
 
 void main() {
-  late RemoteDataSourceImpl remoteDataSourceImpl;
+  late AuthRemoteDataSourceImpl remoteDataSourceImpl;
   late MockNetworkInfo mockNetworkInfo;
   late MockClient mockClient;
 
@@ -22,7 +22,7 @@ void main() {
   setUp(() {
     mockClient = MockClient();
     mockNetworkInfo = MockNetworkInfo();
-    remoteDataSourceImpl = RemoteDataSourceImpl(
+    remoteDataSourceImpl = AuthRemoteDataSourceImpl(
       httpClient: mockClient,
       networkInfo: mockNetworkInfo,
     );
@@ -142,7 +142,7 @@ void main() {
             body: anyNamed('body'),
           ),
         ).thenAnswer((_) async => http.Response('', 402));
-        
+
         // Act
         final call = remoteDataSourceImpl.signup;
         // Assert

@@ -5,17 +5,14 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/network/network_info.dart';
 import '../../domain/entities/chat.dart';
 import '../../domain/repositories/chat_repository.dart';
-import '../datasources/chat_local_data_source.dart';
 import '../datasources/chat_remote_data_source.dart';
 
 class ChatRepositoryImpl implements ChatRepository {
   final NetworkInfo networkInfo;
-  final ChatLocalDataSource chatLocalDataSource;
   final ChatRemoteDataSource chatRemoteDataSource;
 
   ChatRepositoryImpl({
     required this.networkInfo,
-    required this.chatLocalDataSource,
     required this.chatRemoteDataSource,
   });
   @override

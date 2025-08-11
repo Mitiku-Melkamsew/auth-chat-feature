@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../chat/presentation/pages/chat_list_page.dart';
 import '../bloc/auth_bloc.dart';
 import 'signup.dart';
 import 'welcome_page.dart';
@@ -60,7 +61,7 @@ class Signin extends StatelessWidget {
           } else if (state is Authenticated) {
             Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(
-                builder: (_) => WelcomePage(name: state.user.name),
+                builder: (_) => const ChatListPage(),
               ),
               (route) => false,
             );

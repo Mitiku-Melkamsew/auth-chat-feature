@@ -1,9 +1,10 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import '../../../../core/constants/constants.dart';
 import '../../../../core/error/exception.dart';
-import '../../../../core/network/network_info.dart';
 import '../models/user_model.dart';
+import 'auth_local_data_source.dart';
 
 abstract class AuthRemoteDataSource {
   Future<UserModel> login({required String email, required String password});
@@ -14,13 +15,16 @@ abstract class AuthRemoteDataSource {
   });
 }
 
-const baseUrl = 'https://g5-flutter-learning-path-be-tvum.onrender.com/api/v2/';
+const authUrl = '$baseUrl/api/v2/';
 
-class RemoteDataSourceImpl implements AuthRemoteDataSource {
+class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final http.Client httpClient;
-  final NetworkInfo networkInfo;
+  final AuthLocalDataSource auth;
 
-  RemoteDataSourceImpl({required this.httpClient, required this.networkInfo});
+  AuthRemoteDataSourceImpl({
+    required this.httpClient,
+    required this.auth,
+  });
 
   @override
   Future<UserModel> login({
@@ -28,7 +32,7 @@ class RemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     final loginResponse = await httpClient.post(
-      Uri.parse('${baseUrl}auth/login'),
+      Uri.parse('${authUrl}auth/login'),
       headers: {'Content-Type': 'application/json'},
       body: json.encode({'email': email, 'password': password}),
     );
@@ -36,9 +40,13 @@ class RemoteDataSourceImpl implements AuthRemoteDataSource {
     if (loginResponse.statusCode == 201) {
       final loginBody = json.decode(loginResponse.body);
       final String authToken = loginBody['data']['access_token'];
+      
+      // ! to be changed to return the token.
+      auth.cacheToken(authToken);
+
 
       final userResponse = await httpClient.get(
-        Uri.parse('${baseUrl}users/me'),
+        Uri.parse('${authUrl}users/me'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $authToken',
@@ -62,13 +70,11 @@ class RemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     final response = await httpClient.post(
-      Uri.parse('${baseUrl}auth/register'),
+      Uri.parse('${authUrl}auth/register'),
       headers: {'content-type': 'application/json'},
       body: jsonEncode({'name': name, 'email': email, 'password': password}),
     );
-    print({'name': name, 'email': email, 'password': password});
-    print('${baseUrl}auth/register');
-    print(response.statusCode);
+
     if (response.statusCode != 201) {
       throw ServerException();
     } else {
