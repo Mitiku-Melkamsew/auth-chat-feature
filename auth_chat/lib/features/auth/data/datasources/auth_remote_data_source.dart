@@ -1,8 +1,8 @@
-import 'dart:convert';
 import 'dart:async';
-import 'dart:developer' as dev;
+import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+
 import '../../../../core/constants/constants.dart';
 import '../../../../core/error/exception.dart';
 import '../models/user_model.dart';
@@ -24,11 +24,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final AuthLocalDataSource auth;
   static const Duration _timeout = Duration(seconds: 15);
 
-  void _log(String msg, {Object? error}) {
-    // Central logging hook; can be toggled or redirected later.
-    dev.log('[AuthRemote] $msg', name: 'AuthRemoteDataSource', error: error);
-  }
-
   AuthRemoteDataSourceImpl({required this.httpClient, required this.auth});
 
   @override
@@ -37,7 +32,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      _log('Login request -> email=$email');
       final loginResponse = await httpClient
           .post(
             Uri.parse('${authUrl}auth/login'),
@@ -46,13 +40,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           )
           .timeout(_timeout);
 
-      _log('Login response status=${loginResponse.statusCode}');
-
       if (loginResponse.statusCode == 201) {
         final loginBody = json.decode(loginResponse.body);
         final String authToken = loginBody['data']['access_token'];
-        _log('Token received (len=${authToken.length}) - caching');
-        // Fire and forget; await not strictly necessary but we can await for safety
         await auth.cacheToken(authToken);
 
         final userResponse = await httpClient
@@ -64,7 +54,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
               },
             )
             .timeout(_timeout);
-        _log('Profile response status=${userResponse.statusCode}');
         if (userResponse.statusCode == 200) {
           final userBody = json.decode(userResponse.body);
           print(userBody);
@@ -72,22 +61,16 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
           return user;
         } else {
-          _log('Unexpected profile status ${userResponse.statusCode}');
           throw ServerException();
         }
       } else {
-        _log(
-          'Unexpected login status ${loginResponse.statusCode} bodySnippet=${loginResponse.body.substring(0, loginResponse.body.length.clamp(0, 300))}',
-        );
         throw ServerException();
       }
     } on TimeoutException catch (e) {
-      _log('Login timeout after ${_timeout.inSeconds}s', error: e);
       throw ServerException();
     } on ServerException {
       rethrow;
     } catch (e) {
-      _log('Login unknown error', error: e);
       throw ServerException();
     }
   }
@@ -99,7 +82,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      _log('Signup request -> name=$name email=$email');
       final response = await httpClient
           .post(
             Uri.parse('${authUrl}auth/register'),
@@ -111,21 +93,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
             }),
           )
           .timeout(_timeout);
-      _log('Signup response status=${response.statusCode}');
       if (response.statusCode != 201) {
-        _log(
-          'Signup failed status=${response.statusCode} bodySnippet=${response.body.substring(0, response.body.length.clamp(0, 300))}',
-        );
         throw ServerException();
       }
       return Future.value();
     } on TimeoutException catch (e) {
-      _log('Signup timeout after ${_timeout.inSeconds}s', error: e);
       throw ServerException();
     } on ServerException {
       rethrow;
     } catch (e) {
-      _log('Signup unknown error', error: e);
       throw ServerException();
     }
   }
